@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.claude/
+
+# Output files
+output.png
+gallery/
+
+# Lock files (optional - uncomment if you want to include)
+# uv.lock

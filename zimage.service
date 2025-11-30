@@ -1,0 +1,25 @@
+[Unit]
+Description=Z-Image-Turbo API Server
+After=network.target
+
+[Service]
+Type=simple
+User=long
+WorkingDirectory=/home/long/Projects/zimage
+Environment="PATH=/home/long/Projects/zimage/.venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/home/long/Projects/zimage/.venv/bin/python server.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Resource limits
+Nice=0
+LimitNOFILE=65536
+
+# Watchdog - restart if unresponsive
+WatchdogSec=300
+NotifyAccess=all
+
+[Install]
+WantedBy=multi-user.target

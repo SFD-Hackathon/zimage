@@ -1,0 +1,24 @@
+[project]
+name = "zimage"
+version = "0.1.0"
+description = "Z-Image-Turbo inference"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "diffusers @ git+https://github.com/huggingface/diffusers",
+    "transformers>=4.44.0",
+    "accelerate>=0.33.0",
+    "sentencepiece",
+    "protobuf",
+    "huggingface_hub[hf_xet]",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.scripts]
+generate = "generate:main"
+
+[tool.uv]
+index-url = "https://download.pytorch.org/whl/cu128"
+extra-index-url = "https://pypi.org/simple"
